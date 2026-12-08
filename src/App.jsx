@@ -9,6 +9,7 @@ import AuthLoginModal, { profiles } from './AuthLoginModal';
 import HazardReportModal from './HazardReportModal';
 import CitizenHomeView from './CitizenHomeView';
 import GovtCommandView from './GovtCommandView';
+import MonsoonPhotoGuide from './MonsoonPhotoGuide';
 import { mixResults } from './TopMixSearchBar';
 import { savePhoto } from './reportPhotos';
 import AccountabilityProofBoard from './AccountabilityProofBoard';
@@ -159,13 +160,14 @@ export default function App() {
       <main className="content">
         <div className="page-head"><div><span className="section-label"><Activity size={14}/>{citizen?(hi?'नागरिक ऐप':'CITIZEN APP'):(hi?'मानसून संचालन':'MONSOON OPERATIONS')}</span><h2>{view==='overview'?(citizen?(hi?'मेरा मोहल्ला':'My neighborhood'):(hi?modules[0][2]:modules[0][1])):initialHeading[view][hi?1:0]}</h2></div><div className="page-controls"><span className="simulation-badge"><span className="online-dot"/>{hi?'अभ्यास मोड':'SIMULATION MODE'}</span>{storm&&<span className="section-tag"><WifiOff size={14}/>{offline?'OFFLINE CACHE READY':'LOW-DATA MODE'}</span>}</div></div>
         {view==='overview'&&(citizen?
-          <CitizenHomeView {...{hi,profile,karma,mapProps,risk,showRoute,inspect,go,pins:visiblePins,openReport:showReport,reports:ownReports,resolved:db.resolved}}/>:
+          <CitizenHomeView {...{hi,profile,karma,mapProps,risk,showRoute,inspect,go,pins:visiblePins,openReport:showReport,reports:ownReports,resolved:db.resolved,photos:<MonsoonPhotoGuide {...{hi,storm,inspect}}/>}}/>:
           <GovtCommandView {...{hero:{hi,risk,go,demo,level,gates,showReport},stats:overviewStats,mapProps,alerts:<AlertList {...{hi,inspect,visiblePins,all:()=>go('radar')}}/>}}/>)}
         {view==='radar'&&<><div className="radar-actions">{route&&<span className="route-summary"><Radio size={15}/> {hi?'अभ्यास मार्ग':'Scenario route'} · {route.distance} km <button className="btn btn-outline" onClick={()=>setRoute(null)}>{hi?'साफ़ करें':'Clear route'}</button></span>}<button className="btn btn-primary" onClick={()=>setReport({voice:false,pin:pins.find(item=>item.id===selected)})}><Siren size={15}/>{hi?'खुली नाली रिपोर्ट करें':'Report open drain'}</button></div><AdvancedJabalpurMap {...mapProps}/></>}
         {view==='simulator'&&<><FloodSimulatorBento {...{hi,risk,rain,setRain,gates,setGates,level,alerts,broadcast:()=>setAlerts(count=>count+1),demo,reset}}/><div className="section-gap"><AdvancedJabalpurMap {...mapProps} compact/></div></>}
         {view==='router'&&<DryPathRouter {...{hi,risk,showRoute}}/>}
         {view==='board'&&<AccountabilityProofBoard {...{hi,dispatches:db.dispatches,inspect,reports:db.reports,resolved:db.resolved,markCovered,dispatch}}/>}
         {view==='fleet'&&<EmergencyFleetHub {...{hi,pins:visiblePins,dispatches:db.dispatches,inspect}}/>}
+        {view==='overview'&&!citizen&&<MonsoonPhotoGuide {...{hi,storm,inspect}}/>}
         <footer className="app-footer"><span>VARSHAKAVACH · जबलपुर</span><span>{hi?'अभ्यास डेटा · लाइव आपातकालीन फीड नहीं':'Scenario data · For preparedness practice'}</span></footer>
       </main>
     </div>

@@ -21,7 +21,7 @@ function iconFor(pin, critical) {
 
 function InspectionImage({pin,hasDepth,hi}){
   const uploaded=useReportPhoto(pin.photoId);
-  const reference=pin.photoId?null:referencePhotos[pin.type]??(pin.type==='backflow'?referencePhotos.road:null);
+  const reference=pin.photoId?null:(pin.type==='backflow'?referencePhotos.road:referencePhotos[pin.type]);
   const source=uploaded||reference?.url;
   const [broken,setBroken]=useState(false);
   const Icon=hasDepth?Droplets:MapPin;

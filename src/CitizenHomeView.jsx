@@ -23,7 +23,7 @@ function CitizenWeatherGraphic(){
     <CloudRain className="citizen-cloud" size={82}/><ShieldCheck className="citizen-shield" size={67}/><Waves className="citizen-waves" size={100}/>
   </div>;
 }
-export default function CitizenHomeView({hi,profile,karma,reports,resolved,mapProps,openReport,risk,showRoute,inspect,go,pins}) {
+export default function CitizenHomeView({hi,profile,karma,reports,resolved,mapProps,openReport,risk,showRoute,inspect,go,pins,photos}) {
   const [done,setDone]=useState(()=>localState('varshakavach-family-checklist',[]));
   useEffect(()=>{try{localStorage.setItem('varshakavach-family-checklist',JSON.stringify(done))}catch{}},[done]);
   return <>
@@ -40,5 +40,6 @@ export default function CitizenHomeView({hi,profile,karma,reports,resolved,mapPr
       <section className="panel module-card"><h2>{hi?'पास के राहत शिविर':'Shelter directory'}</h2>{pins.filter(item=>item.type==='shelter').map(item=><button key={item.id} className="asset" onClick={()=>inspect(item.id)}><ShieldCheck size={17}/><strong>{hi?item.hi:item.name}</strong><ArrowUpRight size={14}/></button>)}</section>
       <section className="panel module-card citizen-section" id="citizen-safety" tabIndex={-1} aria-labelledby="citizen-safety-heading"><h2 id="citizen-safety-heading">{hi?'परिवार सुरक्षा सूची':'Family monsoon checklist'}</h2><div className="checklist">{tasks.map(([id,en,hindi])=><label key={id}><input type="checkbox" checked={done.includes(id)} onChange={event=>setDone(old=>event.target.checked?[...old,id]:old.filter(key=>key!==id))}/><span>{hi?hindi:en}</span>{done.includes(id)&&<Check size={15}/>}</label>)}</div><div className="module-actions"><a className="btn btn-primary" href="tel:108"><PhoneCall size={14}/>108 {hi?'एम्बुलेंस':'Ambulance'}</a><a className="btn btn-outline" href="https://jabalpur.nic.in/en/helpline/" target="_blank" rel="noreferrer">{hi?'जिला हेल्पलाइन':'District helplines'} <ArrowUpRight size={12}/></a></div></section>
     </div></div>
+    {photos}
   </>;
 }

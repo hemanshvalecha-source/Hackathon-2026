@@ -23,5 +23,6 @@ Infrastructure readings, ward assignments, pin locations, routes, broadcasts and
 
 - [Reference drain photograph by Matthew Larsen](https://unsplash.com/photos/storm-drain-on-wet-residential-street-Qvu7hcIpRRY).
 - [Reference flooded street photograph by Dibakar Roy](https://unsplash.com/photos/a-street-flooded-with-water-and-people-walking-in-it-Wo3JyKy_Ne8).
+- [Gwarighat photograph by Rattna16](https://commons.wikimedia.org/wiki/File:Gwarighat.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The site serves the resized Commons image and crops it in photo cards.
 - [Jabalpur district administration helplines](https://jabalpur.nic.in/en/helpline/).
 
